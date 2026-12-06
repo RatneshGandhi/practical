@@ -37,17 +37,17 @@ body {
   background-color: #e5e7eb;
 }
 
-.site-navbar button {
+.site-navbar a {
   padding: 6px 14px;
   border: 1px solid #1e3a8a;
   background-color: #fff;
   color: #1e3a8a;
+  text-decoration: none;
   font-weight: bold;
   border-radius: 4px;
-  cursor: pointer;
 }
 
-.site-navbar button:hover {
+.site-navbar a:hover {
   background-color: #1e3a8a;
   color: #fff;
 }

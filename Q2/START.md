@@ -4,8 +4,8 @@
 
 - **Question Number:** Q2
 - **Question Title:** Reusable Functional Components (Header, Footer, Navbar)
-- **Short Description:** Create reusable functional UI components for `Header`, `Navbar`, and `Footer`, and demonstrate their usage in `App.jsx`.
-- **Technologies Used:** React.js (`react`, `react-dom`), Vite (`vite`, `@vitejs/plugin-react`).
+- **Short Description:** Create reusable functional UI components for `Header`, `Navbar` (using `react-router-dom`), and `Footer`, and demonstrate their usage in `App.jsx`.
+- **Technologies Used:** React.js (`react`, `react-dom`), React Router (`react-router-dom`), Vite (`vite`, `@vitejs/plugin-react`).
 
 ## B. Prerequisites
 
@@ -15,7 +15,7 @@
 ## C. Dependencies and Installation Commands
 
 Dependencies in `package.json`:
-- `react`, `react-dom`
+- `react`, `react-dom`, `react-router-dom`
 - Dev dependencies: `vite`, `@vitejs/plugin-react`
 
 ```bash
@@ -35,14 +35,18 @@ Open the URL printed in the terminal (e.g., `http://localhost:5173`) in your bro
 
 ## E. Expected Output
 
-- **Browser:** Displays a blue **Header** banner, a **Navigation Bar** with two buttons (**Home** and **About**) that switch the page content when clicked, and a **Footer** at the bottom.
+- **Browser:** Displays a blue **Header** banner, a **Navigation Bar** with two React Router links (**Home** `/` and **About** `/about`) that switch routes without reloading the page, and a **Footer** at the bottom.
 
 ## F. Common Errors and Solutions
 
-1. **Component not rendering / import error**
-   - **Cause:** Incorrect relative import path or missing `export default`.
-   - **Solution:** Ensure `./components/Header.jsx`, `./components/Navbar.jsx`, and `./components/Footer.jsx` exist and export their functions as default.
+1. **`Cannot find module 'react-router-dom'`**
+   - **Cause:** Dependencies have not been installed after updating `package.json`.
+   - **Solution:** Run `npm install` inside `Q2/`.
 
-2. **`'vite' is not recognized`**
+2. **`useHref() may be used only in the context of a <Router> component`**
+   - **Cause:** `<Navbar />` (which uses `<Link>`) was rendered outside `<BrowserRouter>`.
+   - **Solution:** Keep `<Navbar />` inside `<BrowserRouter>` in `App.jsx`.
+
+3. **`'vite' is not recognized`**
    - **Cause:** `npm install` was skipped.
    - **Solution:** Run `npm install` inside `Q2/`.

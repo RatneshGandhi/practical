@@ -190,7 +190,7 @@ Operations:
 
 ### Libraries Used
 
-- **Frontend (`Q1`–`Q8`):** React.js (`react`, `react-dom`), React Router (`react-router-dom` in `Q1`), Vite (`vite`, `@vitejs/plugin-react`)
+- **Frontend (`Q1`–`Q8`):** React.js (`react`, `react-dom`), React Router (`react-router-dom` in `Q1`, `Q2`), Vite (`vite`, `@vitejs/plugin-react`)
 - **Node.js Core (`Q9`–`Q12`):** Built-in `fs`, `fs/promises`, `path`, and global `Buffer` (zero external packages)
 - **Backend & Database (`Q13`–`Q16`):** Official MongoDB Node.js Driver (`mongodb`), Express.js (`express`), `dotenv`, and `cors` (`Q15`)
 

@@ -1,12 +1,10 @@
-function Navbar({ setPage }) {
+import { Link } from "react-router-dom";
+
+function Navbar() {
   return (
     <nav className="site-navbar">
-      <button type="button" onClick={() => setPage("home")}>
-        Home
-      </button>
-      <button type="button" onClick={() => setPage("about")}>
-        About
-      </button>
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
     </nav>
   );
 }
