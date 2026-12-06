@@ -2,90 +2,82 @@
 
 ## A. Objective
 
-Perform the same four file operations as Q9 (**create/write**, **append**, **read**, **delete** on `data.txt`), but using **asynchronous** non-blocking methods while ensuring they run strictly in the correct sequence.
+Perform the same four file operations as Q9 (**write**, **append**, **read**, **delete** on `data.txt`), using **asynchronous** non-blocking `fs` methods executed strictly in sequence via nested callbacks.
 
 ## B. Concepts Used
 
-- **Asynchronous Programming:** Non-blocking I/O operations that allow Node.js's event loop to continue handling other tasks while waiting for disk operations.
-- **`fs/promises` Module:** Promise-based API for Node.js file system operations.
-- **`async` / `await`:** Modern JavaScript syntax that lets asynchronous Promise calls be written cleanly in sequential order without deeply nested callbacks ("callback hell").
-- **`try...catch` Error Handling:** Captures rejected promises cleanly.
+- **Asynchronous Programming:** Non-blocking I/O operations that run in the background without blocking Node.js's event loop.
+- **Callback Functions:** Functions passed as arguments to `fs.writeFile`, `fs.appendFile`, `fs.readFile`, and `fs.unlink` that execute once each disk operation finishes.
+- **Sequential Execution via Callbacks:** Nesting each step inside the previous callback guarantees write → append → read → delete order.
 
 ## C. Folder and File Structure
 
-- `asyncFileOps.js`: Main asynchronous Node.js script.
-- `package.json`: Metadata and `"start"` script.
+- `async.js`: Main script using asynchronous `fs` callbacks.
+- `package.json`: Metadata and `"start": "node async.js"` script.
 - `START.md`: Installation and execution guide.
 - `EXPLAIN.md`: Detailed explanation.
 
 ## D. Complete Code Explanation
 
-### 1. Importing `fs/promises` and `path`
-
 ```js
-const fs = require("fs/promises");
-const path = require("path");
-const filePath = path.join(__dirname, "data.txt");
+const fs = require("fs");
+
+// Write file
+fs.writeFile("data.txt", "Hello Node.js", () => {
+  // Append data
+  fs.appendFile("data.txt", "\nWelcome", () => {
+    // Read file
+    fs.readFile("data.txt", "utf8", (err, data) => {
+      console.log(data);
+
+      // Delete file
+      fs.unlink("data.txt", () => {
+        console.log("File Deleted");
+      });
+    });
+  });
+});
 ```
 
-- **What it does:** Imports the Promise-based `fs` API and creates the path to `data.txt`.
-
-### 2. Sequential Asynchronous Function
-
-```js
-async function performAsyncFileOperations() {
-  try {
-    await fs.writeFile(
-      filePath,
-      "Hello! This is the initial content written asynchronously.\n",
-      "utf8"
-    );
-    await fs.appendFile(
-      filePath,
-      "This line was appended asynchronously using fs.promises.appendFile().\n",
-      "utf8"
-    );
-    const fileContent = await fs.readFile(filePath, "utf8");
-    console.log(fileContent.trim());
-    await fs.unlink(filePath);
-  } catch (error) {
-    console.error("An error occurred during asynchronous file operations:", error.message);
-  }
-}
-```
-
-- **How it works:** Each `await` pauses `performAsyncFileOperations()` (without blocking the Node.js event loop) until the returned Promise resolves. This guarantees `appendFile` runs only after `writeFile`, `readFile` runs only after `appendFile`, and `unlink` runs only after `readFile`.
+1. `fs.writeFile` creates `data.txt` asynchronously and invokes its callback when done.
+2. Inside that callback, `fs.appendFile` adds `"\nWelcome"`.
+3. Inside `appendFile`'s callback, `fs.readFile` reads `data.txt` as UTF-8 and prints `data`.
+4. Inside `readFile`'s callback, `fs.unlink` deletes `data.txt` and logs `"File Deleted"`.
 
 ## E. Execution Flow
 
-`Call performAsyncFileOperations()` → `await fs.writeFile()` → `await fs.appendFile()` → `await fs.readFile()` → `Console Output` → `await fs.unlink()` → `Complete`.
+`fs.writeFile()` → `callback -> fs.appendFile()` → `callback -> fs.readFile()` → `console.log(data) -> fs.unlink()` → `console.log("File Deleted")`.
 
 ## F. Important Functions and Syntax
 
-- `fs.writeFile(path, data, encoding)`: Returns a Promise that resolves once data is written.
-- `fs.appendFile(path, data, encoding)`: Returns a Promise that resolves once data is appended.
-- `fs.readFile(path, encoding)`: Returns a Promise resolving to the file contents.
-- `fs.unlink(path)`: Returns a Promise that resolves once the file is deleted.
+- `fs.writeFile(path, data, callback)`
+- `fs.appendFile(path, data, callback)`
+- `fs.readFile(path, "utf8", (err, data) => ...)`
+- `fs.unlink(path, callback)`
 
 ## G. Expected Output
 
-Logs each of the 4 steps in order, prints the combined two-line content of `data.txt`, and confirms deletion.
+```text
+Hello Node.js
+Welcome
+File Deleted
+```
 
 ## H. Practical Examination Viva Questions
 
 1. **What is the difference between synchronous and asynchronous file operations?**
-   - Synchronous operations block the main thread until finished; asynchronous operations are non-blocking and use callbacks or Promises.
-2. **Why do we use `await` with `fs/promises`?**
-   - To guarantee sequential order (write → append → read → delete) without callback nesting.
-3. **What happens if we remove `await` before `fs.writeFile`?**
-   - `fs.readFile` or `fs.unlink` may execute before `data.txt` is written, causing an `ENOENT` error or incomplete read.
-4. **How are errors handled in `async/await`?**
-   - Using a `try...catch` block around the `await` calls.
-5. **What are the three ways to perform async file operations in Node.js?**
-   - Callback-based `fs` methods, `fs/promises` with `.then()/.catch()`, and `fs/promises` with `async/await`.
+   - Synchronous methods block execution until finished; asynchronous methods are non-blocking and notify completion via callbacks or Promises.
+2. **Why did we nest `appendFile`, `readFile`, and `unlink` inside callbacks?**
+   - Because asynchronous calls do not wait for each other; nesting guarantees they run in the exact required order.
+3. **What are the parameters of `fs.readFile`'s callback `(err, data)`?**
+   - `err` holds any error (or `null` if successful), and `data` holds the file contents (error-first callback pattern).
+4. **What is "callback hell" and how can it be avoided in larger programs?**
+   - Deeply nested callbacks; it can be avoided using `fs.promises` with `async/await`.
+5. **Which `fs` method deletes a file asynchronously?**
+   - `fs.unlink()`.
 
 ## I. Important Points to Remember
 
-- Asynchronous `fs` methods are preferred in real-world servers so the event loop stays responsive.
-- `fs/promises` avoids callback hell.
-- Always handle errors with `try...catch`.
+- Asynchronous `fs` methods do not end in `Sync`.
+- Always nest dependent async steps (or use `async/await`) when execution order matters.
+- `fs.readFile` uses an error-first callback `(err, data)`.

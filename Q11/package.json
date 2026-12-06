@@ -2,8 +2,8 @@
   "name": "q11-readable-writable-streams",
   "version": "1.0.0",
   "description": "Q11: Copy large file using Node.js Readable and Writable Streams",
-  "main": "streamCopy.js",
+  "main": "stream.js",
   "scripts": {
-    "start": "node streamCopy.js"
+    "start": "node stream.js"
   }
 }

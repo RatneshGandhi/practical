@@ -2,104 +2,75 @@
 
 ## A. Objective
 
-Create a Node.js script that reads data from a large file (`input.txt`) chunk by chunk using a **Readable Stream** (`createReadStream()`) and writes that data into `output.txt` using a **Writable Stream** (`createWriteStream()`), handling stream errors properly.
+Create a Node.js script (`stream.js`) that reads data from `input.txt` using a **Readable Stream** (`fs.createReadStream()`) and writes the streamed data into `output.txt` using a **Writable Stream** (`fs.createWriteStream()`).
 
 ## B. Concepts Used
 
-- **Streams in Node.js:** Objects that read or write data sequentially in small chunks instead of loading an entire large file into RAM at once.
-- **Readable Stream (`fs.createReadStream`):** Emits `'data'`, `'end'`, and `'error'` events while reading data piece by piece.
-- **Writable Stream (`fs.createWriteStream`):** Writes chunks to a destination file and emits `'finish'` and `'error'` events.
-- **`pipe()` Method:** Automatically connects a Readable Stream to a Writable Stream and handles backpressure (slow writer vs. fast reader).
-- **`highWaterMark`:** Maximum buffer size (in bytes/characters) for each chunk read (set to `16 * 1024` = 16 KB here to demonstrate chunking clearly).
+- **Streams in Node.js:** Read or write data sequentially in small chunks instead of loading an entire large file into memory at once.
+- **Readable Stream (`fs.createReadStream`):** Streams data out of `input.txt`.
+- **Writable Stream (`fs.createWriteStream`):** Streams data into `output.txt`.
+- **`pipe()` Method:** Connects the readable stream directly to the writable stream and handles flow control automatically.
+- **`finish` Event:** Fires on the writable stream once all data has been flushed to `output.txt`.
 
 ## C. Folder and File Structure
 
-- `streamCopy.js`: Main script creating the streams and piping `input.txt` to `output.txt`.
-- `input.txt`: Sample multi-line file (~102 KB) used as input.
-- `output.txt`: Generated destination file created when the script runs.
-- `package.json`: Metadata and `"start"` script.
+- `stream.js`: Main script piping `input.txt` into `output.txt`.
+- `input.txt`: Sample multi-line input file.
+- `output.txt`: Output file generated when running `stream.js`.
+- `package.json`: Metadata with `"start": "node stream.js"`.
 - `START.md`: Installation and execution guide.
 - `EXPLAIN.md`: Detailed explanation.
 
 ## D. Complete Code Explanation
 
-### 1. Creating the Readable and Writable Streams
-
 ```js
-const readableStream = fs.createReadStream(inputFilePath, {
-  encoding: "utf8",
-  highWaterMark: 16 * 1024,
-});
+const fs = require("fs");
 
-const writableStream = fs.createWriteStream(outputFilePath, {
-  encoding: "utf8",
+let read = fs.createReadStream("input.txt");
+let write = fs.createWriteStream("output.txt");
+
+read.pipe(write);
+
+write.on("finish", () => {
+  console.log("File Copied Successfully");
 });
 ```
 
-- **What it does:** Opens `input.txt` for chunked reading (16 KB per chunk) and `output.txt` for chunked writing.
-- **Why it is used:** Prevents memory overflow when working with large files (hundreds of MBs or GBs).
-
-### 2. Listening to Stream Events and Handling Errors
-
-```js
-readableStream.on("data", (chunk) => {
-  chunkCount += 1;
-  console.log(`Reading chunk #${chunkCount} (${chunk.length} characters)...`);
-});
-
-readableStream.on("error", (error) => {
-  console.error("Error reading input.txt:", error.message);
-});
-
-writableStream.on("error", (error) => {
-  console.error("Error writing output.txt:", error.message);
-});
-
-writableStream.on("finish", () => {
-  console.log(`Stream completed! Total chunks processed: ${chunkCount}`);
-});
-```
-
-- **How it works:** Every time a 16 KB chunk arrives, `'data'` fires and increments `chunkCount`. If reading or writing fails, `'error'` prevents an unhandled crash. When writing finishes, `'finish'` confirms completion.
-
-### 3. Piping Data
-
-```js
-readableStream.pipe(writableStream);
-```
-
-- **What it does:** Connects `readableStream` directly to `writableStream`, automatically writing each chunk and closing `writableStream` when `readableStream` ends.
+1. `fs.createReadStream("input.txt")` opens a readable stream on `input.txt`.
+2. `fs.createWriteStream("output.txt")` opens a writable stream to `output.txt`.
+3. `read.pipe(write)` transfers chunks from `read` to `write` automatically.
+4. `write.on("finish", ...)` prints `"File Copied Successfully"` once all streamed bytes are written to `output.txt`.
 
 ## E. Execution Flow
 
-`createReadStream(input.txt)` → `Emit 'data' chunk` → `pipe() to createWriteStream(output.txt)` → `Repeat until EOF` → `Emit 'finish'` → `Complete`.
+`createReadStream("input.txt")` → `pipe() sends chunks to createWriteStream("output.txt")` → `write emits "finish"` → `console.log("File Copied Successfully")`.
 
 ## F. Important Functions and Syntax
 
-- `fs.createReadStream(path, options)`: Creates a Readable Stream.
-- `fs.createWriteStream(path, options)`: Creates a Writable Stream.
-- `readable.pipe(writable)`: Pipes data from source stream to destination stream.
-- `.on("error", callback)`: Handles stream errors safely.
+- `fs.createReadStream("input.txt")`
+- `fs.createWriteStream("output.txt")`
+- `read.pipe(write)`
+- `write.on("finish", callback)`
 
 ## G. Expected Output
 
-The console logs 7 chunks processed, and `output.txt` contains an identical copy of `input.txt`.
+Prints `"File Copied Successfully"` and creates `output.txt` matching `input.txt`.
 
 ## H. Practical Examination Viva Questions
 
 1. **Why use streams instead of `fs.readFile` for large files?**
-   - `fs.readFile` loads the entire file into memory at once, whereas streams process small chunks, keeping memory usage low.
+   - `fs.readFile` loads the entire file into RAM at once, whereas streams process small chunks, keeping memory usage low.
 2. **What are the four types of streams in Node.js?**
    - Readable, Writable, Duplex, and Transform.
-3. **What does `readableStream.pipe(writableStream)` do?**
-   - It forwards chunks from the readable stream to the writable stream and manages backpressure automatically.
-4. **What is backpressure in streams?**
-   - When the readable source produces data faster than the writable destination can write it; `.pipe()` pauses reading until the writer catches up.
-5. **What is the difference between `'end'` and `'finish'` events?**
-   - `'end'` fires on a Readable Stream when no more data is left to read; `'finish'` fires on a Writable Stream when all data has been flushed to the underlying file.
+3. **What does `read.pipe(write)` do?**
+   - It connects the readable stream to the writable stream and manages backpressure automatically.
+4. **When does the `"finish"` event fire?**
+   - After `stream.end()` is called and all buffered data has been written to the destination file.
+5. **What is backpressure in streams?**
+   - When the reader produces data faster than the writer can write it; `.pipe()` pauses reading until the writer catches up.
 
 ## I. Important Points to Remember
 
-- Always attach `'error'` listeners to both `readableStream` and `writableStream`.
-- `highWaterMark` controls chunk size (default is 64 KB for `fs.createReadStream`).
-- `.pipe()` returns the destination stream, allowing chaining (e.g., compression).
+- Run `node stream.js` from inside the `Q11/` folder so `"input.txt"` resolves cleanly.
+- `.pipe()` connects a Readable Stream to a Writable Stream in one line.
+- `"finish"` confirms the write stream has completed.

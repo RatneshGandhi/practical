@@ -1,9 +1,9 @@
 {
   "name": "q10-async-file-operations",
   "version": "1.0.0",
-  "description": "Q10: Asynchronous file operations using Node.js fs.promises",
-  "main": "asyncFileOps.js",
+  "description": "Q10: Asynchronous file operations using Node.js fs callbacks",
+  "main": "async.js",
   "scripts": {
-    "start": "node asyncFileOps.js"
+    "start": "node async.js"
   }
 }

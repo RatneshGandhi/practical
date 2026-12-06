@@ -2,8 +2,8 @@
   "name": "q9-sync-file-operations",
   "version": "1.0.0",
   "description": "Q9: Synchronous file operations using Node.js fs module",
-  "main": "syncFileOps.js",
+  "main": "sync.js",
   "scripts": {
-    "start": "node syncFileOps.js"
+    "start": "node sync.js"
   }
 }

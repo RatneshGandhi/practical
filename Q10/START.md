@@ -4,21 +4,19 @@
 
 - **Question Number:** Q10
 - **Question Title:** Asynchronous File Operations in Node.js
-- **Short Description:** Create and write data to `data.txt`, append additional content, read and display the file contents, and delete the file using asynchronous `fs/promises` methods executed in sequence.
-- **Technologies Used:** Node.js (built-in `fs/promises` and `path` modules).
+- **Short Description:** Create and write `"Hello Node.js"` to `data.txt`, append `"\nWelcome"`, read and display the content in the console, and delete `data.txt` sequentially using asynchronous `fs` callback methods.
+- **Technologies Used:** Node.js (built-in `fs` module).
 
 ## B. Prerequisites
 
 - **Node.js** (v18 or higher recommended)
-- **VS Code** or any code editor / terminal
+- **VS Code** or any terminal
 
-> Note: External npm packages are not required because this program only uses built-in Node.js modules.
+> Note: External npm packages are not required because this program only uses the built-in `fs` module.
 
 ## C. Dependencies and Installation Commands
 
-No third-party dependencies are required.
-
-Verify Node.js is installed:
+No third-party dependencies are required. Verify Node.js is installed:
 
 ```bash
 node -v
@@ -26,43 +24,32 @@ node -v
 
 ## D. Step-by-Step Execution
 
-1. Open a terminal and move into the `Q10` folder:
+1. Open a terminal and navigate to `Q10`:
 
 ```bash
 cd Q10
 ```
 
-2. Run the script:
+2. Run `async.js` (or `npm start`):
 
 ```bash
-node asyncFileOps.js
+node async.js
 ```
 
 ## E. Expected Output
 
-When executed successfully, the console prints:
-
 ```text
-1. File 'data.txt' created and initial data written.
-2. Additional content appended to 'data.txt'.
-3. Content of 'data.txt':
-----------------------------------------
-Hello! This is the initial content written asynchronously.
-This line was appended asynchronously using fs.promises.appendFile().
-----------------------------------------
-4. File 'data.txt' deleted successfully.
+Hello Node.js
+Welcome
+File Deleted
 ```
 
 ## F. Common Errors and Solutions
 
 1. **Out-of-order execution / `ENOENT` error**
-   - **Cause:** Calling asynchronous functions without `await` or callbacks causes `readFile`/`unlink` to run before `writeFile` finishes.
-   - **Solution:** Always `await` each promise inside an `async` function.
+   - **Cause:** Calling `appendFile`, `readFile`, and `unlink` at the top level instead of nesting each step inside the previous callback.
+   - **Solution:** Keep each next operation inside the callback of the previous one so they execute in sequence.
 
-2. **`node` command not found**
-   - **Cause:** Node.js is missing from `PATH`.
-   - **Solution:** Install Node.js LTS and reopen the terminal.
-
-3. **Wrong working directory**
-   - **Cause:** Running `node asyncFileOps.js` from outside `Q10/`.
+2. **Wrong working directory**
+   - **Cause:** Running `node async.js` outside `Q10/`.
    - **Solution:** Run `cd Q10` first.

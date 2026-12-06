@@ -282,15 +282,15 @@ practical/
 │   ├── START.md
 │   └── EXPLAIN.md
 ├── Q9/
-│   ├── syncFileOps.js, package.json
+│   ├── sync.js, package.json
 │   ├── START.md
 │   └── EXPLAIN.md
 ├── Q10/
-│   ├── asyncFileOps.js, package.json
+│   ├── async.js, package.json
 │   ├── START.md
 │   └── EXPLAIN.md
 ├── Q11/
-│   ├── streamCopy.js, input.txt, package.json
+│   ├── stream.js, input.txt, package.json
 │   ├── START.md
 │   └── EXPLAIN.md
 ├── Q12/
