@@ -271,10 +271,8 @@ practical/
 │   ├── START.md
 │   └── EXPLAIN.md
 ├── Q7/
-│   ├── public/data.json
-│   ├── src/
-│   │   ├── components/ItemList.jsx
-│   │   ├── App.jsx, main.jsx, index.css
+│   ├── public/students.json
+│   ├── src/ (App.jsx, main.jsx, index.css)
 │   ├── index.html, package.json, vite.config.js, .gitignore
 │   ├── START.md
 │   └── EXPLAIN.md

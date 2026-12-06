@@ -1,11 +1,22 @@
-import ItemList from "./components/ItemList.jsx";
+import { useState, useEffect } from "react";
 
 function App() {
+  const [students, setStudents] = useState([]);
+
+  useEffect(() => {
+    fetch("/students.json")
+      .then((res) => res.json())
+      .then((data) => setStudents(data));
+  }, []);
+
   return (
     <div className="container">
-      <h1>Course Directory (Fetched from JSON)</h1>
-      <p>Data loaded dynamically from <code>public/data.json</code>:</p>
-      <ItemList />
+      <h2>Student List</h2>
+      {students.map((s) => (
+        <p key={s.id}>
+          {s.id} - {s.name}
+        </p>
+      ))}
     </div>
   );
 }
