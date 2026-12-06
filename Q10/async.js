@@ -1,17 +1,19 @@
-const fs = require("fs");
+const fs = require("fs/promises");
 
-// Write file
-fs.writeFile("data.txt", "Hello Node.js", () => {
+async function run() {
+  // Write file
+  await fs.writeFile("data.txt", "Hello Node.js");
+
   // Append data
-  fs.appendFile("data.txt", "\nWelcome", () => {
-    // Read file
-    fs.readFile("data.txt", "utf8", (err, data) => {
-      console.log(data);
+  await fs.appendFile("data.txt", "\nWelcome");
 
-      // Delete file
-      fs.unlink("data.txt", () => {
-        console.log("File Deleted");
-      });
-    });
-  });
-});
+  // Read file
+  const data = await fs.readFile("data.txt", "utf8");
+  console.log(data);
+
+  // Delete file
+  await fs.unlink("data.txt");
+  console.log("File Deleted");
+}
+
+run();

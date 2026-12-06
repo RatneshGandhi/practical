@@ -4,15 +4,15 @@
 
 - **Question Number:** Q10
 - **Question Title:** Asynchronous File Operations in Node.js
-- **Short Description:** Create and write `"Hello Node.js"` to `data.txt`, append `"\nWelcome"`, read and display the content in the console, and delete `data.txt` sequentially using asynchronous `fs` callback methods.
-- **Technologies Used:** Node.js (built-in `fs` module).
+- **Short Description:** Create and write `"Hello Node.js"` to `data.txt`, append `"\nWelcome"`, read and display the content in the console, and delete `data.txt` sequentially using `fs/promises` with `async` / `await`.
+- **Technologies Used:** Node.js (built-in `fs/promises` module).
 
 ## B. Prerequisites
 
 - **Node.js** (v18 or higher recommended)
 - **VS Code** or any terminal
 
-> Note: External npm packages are not required because this program only uses the built-in `fs` module.
+> Note: External npm packages are not required because this program only uses the built-in `fs/promises` module.
 
 ## C. Dependencies and Installation Commands
 
@@ -47,9 +47,13 @@ File Deleted
 ## F. Common Errors and Solutions
 
 1. **Out-of-order execution / `ENOENT` error**
-   - **Cause:** Calling `appendFile`, `readFile`, and `unlink` at the top level instead of nesting each step inside the previous callback.
-   - **Solution:** Keep each next operation inside the callback of the previous one so they execute in sequence.
+   - **Cause:** Calling `fs.writeFile`, `fs.appendFile`, `fs.readFile`, and `fs.unlink` without `await` causes later operations to run before earlier ones finish.
+   - **Solution:** Keep `await` before every `fs.*` call inside the `async` function.
 
-2. **Wrong working directory**
+2. **`SyntaxError: await is only valid in async functions`**
+   - **Cause:** Using `await` outside an `async` function.
+   - **Solution:** Ensure the function is declared with `async function run()`.
+
+3. **Wrong working directory**
    - **Cause:** Running `node async.js` outside `Q10/`.
    - **Solution:** Run `cd Q10` first.
