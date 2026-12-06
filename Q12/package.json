@@ -1,0 +1,9 @@
+{
+  "name": "q12-buffer-operations",
+  "version": "1.0.0",
+  "description": "Q12: Buffer operations in Node.js",
+  "main": "bufferExample.js",
+  "scripts": {
+    "start": "node bufferExample.js"
+  }
+}

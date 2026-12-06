@@ -1,0 +1,16 @@
+{
+  "name": "q15-clinic-appointment-api",
+  "version": "1.0.0",
+  "description": "Q15: Multi-specialty clinic appointment booking REST API with Express and MongoDB",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node testApi.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "mongodb": "^6.16.0"
+  }
+}

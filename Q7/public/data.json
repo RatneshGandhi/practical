@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Introduction to React.js",
+    "instructor": "Dr. Ananya Verma",
+    "credits": 4
+  },
+  {
+    "id": 2,
+    "title": "Node.js & Express Backend",
+    "instructor": "Prof. Rohan Mehta",
+    "credits": 4
+  },
+  {
+    "id": 3,
+    "title": "MongoDB NoSQL Databases",
+    "instructor": "Dr. Kavita Nair",
+    "credits": 3
+  },
+  {
+    "id": 4,
+    "title": "RESTful API Design",
+    "instructor": "Prof. Siddharth Rao",
+    "credits": 3
+  }
+]
