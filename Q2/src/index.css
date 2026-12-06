@@ -32,23 +32,19 @@ body {
 
 .site-navbar {
   display: flex;
-  gap: 12px;
-  padding: 10px 20px;
+  gap: 16px;
+  padding: 12px 20px;
   background-color: #e5e7eb;
 }
 
-.site-navbar button {
-  padding: 6px 12px;
-  border: 1px solid #bbb;
-  background: #fff;
-  cursor: pointer;
-  border-radius: 4px;
+.site-navbar a {
+  text-decoration: none;
+  color: #1e3a8a;
+  font-weight: bold;
 }
 
-.site-navbar button.active {
-  background: #1e3a8a;
-  color: #fff;
-  border-color: #1e3a8a;
+.site-navbar a:hover {
+  text-decoration: underline;
 }
 
 .site-content {

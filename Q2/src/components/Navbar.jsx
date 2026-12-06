@@ -1,16 +1,10 @@
-function Navbar({ links, activeSection, onSelectSection }) {
+function Navbar() {
   return (
     <nav className="site-navbar">
-      {links.map((link) => (
-        <button
-          key={link}
-          type="button"
-          className={activeSection === link ? "active" : ""}
-          onClick={() => onSelectSection(link)}
-        >
-          {link}
-        </button>
-      ))}
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   );
 }

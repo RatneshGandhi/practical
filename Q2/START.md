@@ -35,7 +35,7 @@ Open the URL printed in the terminal (e.g., `http://localhost:5173`) in your bro
 
 ## E. Expected Output
 
-- **Browser:** Displays a blue **Header** banner, an interactive **Navigation Bar** (`Home`, `Courses`, `About`, `Contact`), main content that changes when clicking navbar buttons, and a **Footer** at the bottom.
+- **Browser:** Displays a blue **Header** banner, a **Navigation Bar** (`Home`, `Courses`, `About`, `Contact`) with anchor links that jump to each page section, the main page content, and a **Footer** at the bottom.
 
 ## F. Common Errors and Solutions
 
