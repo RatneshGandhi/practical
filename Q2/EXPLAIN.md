@@ -2,20 +2,20 @@
 
 ## A. Objective
 
-Build three reusable functional UI components—`Header`, `Navbar`, and `Footer`—and compose them together inside `App.jsx`.
+Build three reusable functional UI components—`Header`, `Navbar`, and `Footer`—and compose them together inside `App.jsx` so clicking the two navbar buttons (**Home** and **About**) switches the displayed content.
 
 ## B. Concepts Used
 
 - **Reusable Functional Components:** Independent UI building blocks written as plain JavaScript functions returning JSX (`Header`, `Navbar`, `Footer`).
-- **Props (Properties):** Read-only inputs passed from parent (`App`) to child components (`Header` and `Footer`) to customize their text.
-- **Component Composition:** Combining multiple small components inside `App.jsx` to build a complete page layout.
+- **Props (Properties):** Read-only inputs passed from parent (`App`) to child components (`Header`, `Navbar`, `Footer`).
+- **`useState()`:** Keeps track of which view (`"home"` or `"about"`) is currently shown.
 
 ## C. Folder and File Structure
 
 - `src/components/Header.jsx`: Reusable header displaying `title` and `subtitle` props.
-- `src/components/Navbar.jsx`: Reusable navigation bar displaying links (`Home`, `Courses`, `About`, `Contact`).
+- `src/components/Navbar.jsx`: Reusable navigation bar with two buttons (`Home` and `About`) calling `setPage`.
 - `src/components/Footer.jsx`: Reusable footer displaying `text` prop.
-- `src/App.jsx`: Parent component assembling `Header`, `Navbar`, main sections, and `Footer`.
+- `src/App.jsx`: Parent component managing `page` state and assembling `Header`, `Navbar`, main content, and `Footer`.
 - `src/main.jsx` & `src/index.css`: Entry point and simple layout styles.
 
 ## D. Complete Code Explanation
@@ -38,33 +38,35 @@ function Header({ title, subtitle }) {
 ### 2. `Navbar.jsx`
 
 ```jsx
-function Navbar() {
+function Navbar({ setPage }) {
   return (
     <nav className="site-navbar">
-      <a href="#home">Home</a>
-      <a href="#courses">Courses</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <button type="button" onClick={() => setPage("home")}>
+        Home
+      </button>
+      <button type="button" onClick={() => setPage("about")}>
+        About
+      </button>
     </nav>
   );
 }
 ```
 
-- **How it works:** Renders a clean `<nav>` bar with four anchor links (`#home`, `#courses`, `#about`, `#contact`) that jump to the matching `<section id="...">` elements in `App.jsx`. Because `Navbar` is its own component, it can be dropped into any page layout effortlessly.
+- **How it works:** Receives `setPage` as a prop from `App.jsx`. Clicking **Home** calls `setPage("home")`, and clicking **About** calls `setPage("about")`, updating the main content immediately.
 
 ## E. Execution Flow
 
-`App renders Header (with props)` → `App renders Navbar` → `App renders main content sections` → `App renders Footer (with props)` → `Clicking a Navbar link scrolls to that section`.
+`App renders Header, Navbar, and Home content` → `User clicks About button in Navbar` → `setPage("about") updates page state` → `App re-renders showing About Page`.
 
 ## F. Important Functions and Syntax
 
-- Functional component: `function Navbar() { return (...); }`
-- Destructured props: `function Header({ title, subtitle })`
-- Default export: `export default Navbar;`
+- `const [page, setPage] = useState("home")`: Stores the current page name.
+- Ternary rendering: `page === "home" ? (...) : (...)` displays either Home or About content.
+- Props destructuring: `function Navbar({ setPage })`.
 
 ## G. Expected Output
 
-The page displays a Header at the top, a horizontal Navbar with four links, four content sections (`Home`, `Courses`, `About`, `Contact`), and a Footer at the bottom.
+The page displays a Header at the top, a Navbar with **Home** and **About** buttons that switch the main content on click, and a Footer at the bottom.
 
 ## H. Practical Examination Viva Questions
 
@@ -74,8 +76,8 @@ The page displays a Header at the top, a horizontal Navbar with four links, four
    - `props` are passed from parent to child and are read-only; `state` is managed internally by a component and can change over time.
 3. **Why must React component names start with a capital letter?**
    - React treats lowercase tags (like `<header>` or `<nav>`) as built-in HTML tags and capitalized names (like `<Header />` or `<Navbar />`) as custom React components.
-4. **Why do we separate `Header`, `Navbar`, and `Footer` into their own files?**
-   - Keeping each component in its own file makes the code easier to read, test, maintain, and reuse across different pages.
+4. **How does `Navbar` communicate button clicks back to `App`?**
+   - By calling the `setPage` callback function passed down from `App` as a prop.
 5. **Can a functional component return multiple sibling elements without a wrapper?**
    - Only if wrapped inside a parent element (such as `<div>` or `<nav>`) or a React Fragment (`<>...</>`).
 
