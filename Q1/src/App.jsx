@@ -6,17 +6,17 @@ import RegisteredUsers from "./pages/RegisteredUsers.jsx";
 
 function App() {
   // Store registered users in state so Register and RegisteredUsers share data
-  const [users, setUsers] = useState([
-    { id: 1, name: "Aarav Sharma", email: "aarav@example.com" },
-    { id: 2, name: "Priya Patel", email: "priya@example.com" },
-  ]);
+  // const [users, setUsers] = useState([
+  //   { id: 1, name: "Aarav Sharma", email: "aarav@example.com" },
+  //   { id: 2, name: "Priya Patel", email: "priya@example.com" },
+  // ]);
 
-  const handleAddUser = (newUser) => {
-    setUsers((prevUsers) => [
-      ...prevUsers,
-      { id: Date.now(), ...newUser },
-    ]);
-  };
+  // const handleAddUser = (newUser) => {
+  //   setUsers((prevUsers) => [
+  //     ...prevUsers,
+  //     { id: Date.now(), ...newUser },
+  //   ]);
+  // };
 
   return (
     <BrowserRouter>
@@ -37,11 +37,11 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route
             path="/register"
-            element={<Register onAddUser={handleAddUser} />}
+            element={<Register />}
           />
           <Route
             path="/users"
-            element={<RegisteredUsers users={users} />}
+            element={<RegisteredUsers />}
           />
         </Routes>
       </div>

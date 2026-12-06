@@ -1,7 +1,8 @@
 function RegisteredUsers({ users }) {
   return (
     <div>
-      <h2>Registered Users Page</h2>
+      <h1>Registered User</h1>
+      {/* <h2>Registered Users Page</h2>
       {users.length === 0 ? (
         <p>No users registered yet.</p>
       ) : (
@@ -12,7 +13,7 @@ function RegisteredUsers({ users }) {
             </li>
           ))}
         </ul>
-      )}
+      )} */}
     </div>
   );
 }
