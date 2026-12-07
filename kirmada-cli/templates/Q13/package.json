@@ -1,0 +1,13 @@
+{
+  "name": "q13-inventory-management-mongodb",
+  "version": "1.0.0",
+  "description": "Q13: Inventory Management CRUD using MongoDB Node.js Driver",
+  "main": "inventory.js",
+  "scripts": {
+    "start": "node inventory.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "mongodb": "^6.16.0"
+  }
+}

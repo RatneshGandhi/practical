@@ -1,0 +1,23 @@
+{
+  "name": "kirmada",
+  "version": "1.0.1",
+  "description": "CLI tool to scaffold Full-Stack Practical Programs (Q1-Q16)",
+  "bin": {
+    "kirmada": "bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "templates/"
+  ],
+  "scripts": {
+    "sync": "node scripts/syncTemplates.js"
+  },
+  "keywords": [
+    "practical",
+    "react",
+    "nodejs",
+    "mongodb",
+    "fullstack"
+  ],
+  "license": "ISC"
+}

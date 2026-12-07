@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Q15 - Multi-Specialty Clinic Appointment Booking</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 820px;
+        margin: 20px auto;
+        padding: 0 16px;
+        background: #f9f9f9;
+        color: #222;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+      input,
+      select {
+        width: 100%;
+        max-width: 360px;
+        padding: 8px;
+        margin-top: 4px;
+      }
+      button {
+        margin-top: 12px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Multi-Specialty Clinic Appointment System</h1>
+
+    <section>
+      <h2>Available Doctors</h2>
+      <ul id="doctorsList"></ul>
+    </section>
+
+    <section>
+      <h2>Book an Appointment</h2>
+      <form id="bookingForm">
+        <label for="doctorSelect">Select Doctor:</label>
+        <select id="doctorSelect" required></select>
+
+        <label for="patientName">Patient Name:</label>
+        <input id="patientName" type="text" required placeholder="Enter patient name" />
+
+        <label for="patientPhone">Phone Number:</label>
+        <input id="patientPhone" type="text" required placeholder="Enter phone number" />
+
+        <label for="appointmentDate">Appointment Date:</label>
+        <input id="appointmentDate" type="date" required />
+
+        <label for="reason">Reason for Visit:</label>
+        <input id="reason" type="text" placeholder="Optional reason" />
+
+        <br />
+        <button type="submit">Book Appointment</button>
+      </form>
+      <p id="statusMessage"></p>
+    </section>
+
+    <section>
+      <h2>Booked Appointments</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Specialty</th>
+            <th>Date</th>
+            <th>Reason</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentsTableBody"></tbody>
+      </table>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

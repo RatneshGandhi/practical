@@ -1,0 +1,15 @@
+{
+  "name": "q14-bookstore-crud-mongodb",
+  "version": "1.0.0",
+  "description": "Q14: Bookstore CRUD backend using Express and MongoDB Node.js Driver",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node testCrud.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "mongodb": "^6.16.0"
+  }
+}
