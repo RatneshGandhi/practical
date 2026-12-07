@@ -1,6 +1,6 @@
 {
   "name": "kirmada",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "CLI tool to scaffold Full-Stack Practical Programs (Q1-Q16)",
   "bin": {
     "kirmada": "bin/cli.js"
